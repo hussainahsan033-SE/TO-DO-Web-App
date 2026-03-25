@@ -1,0 +1,519 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins', sans-serif;
+}
+
+body{
+  display:flex;
+  min-height:100vh;
+  color:white;
+  overflow:hidden;
+
+  /* Deep gradient base */
+  background: radial-gradient(circle at 20% 20%, rgba(0,201,255,0.15), transparent 40%),
+              radial-gradient(circle at 80% 80%, rgba(146,254,157,0.12), transparent 40%),
+              linear-gradient(135deg, #0a0f1c, #05070c);
+
+  background-attachment: fixed;
+}
+body::before{
+  content:"";
+  position:fixed;
+  width:100%;
+  height:100%;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events:none;
+}
+
+/* SIDEBAR */
+.sidebar{
+  width:240px;
+  background:rgba(255,255,255,0.03);
+  backdrop-filter:blur(30px);
+  padding:25px;
+  border-right:1px solid rgba(255,255,255,0.08);
+  box-shadow:0 0 40px rgba(0,0,0,0.5);
+}
+
+.sidebar h2{
+  margin-bottom:30px;
+  font-weight:700;
+  font-size:22px;
+  background:linear-gradient(90deg,#00c9ff,#92fe9d);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.sidebar button{
+  width:100%;
+  margin:8px 0;
+  padding:12px;
+  border:none;
+  background:transparent;
+  color:#aaa;
+  text-align:left;
+  cursor:pointer;
+  border-radius:12px;
+  transition:all 0.25s ease;
+  position:relative;
+}
+
+.sidebar button:hover{
+  background:rgba(255,255,255,0.08);
+  color:white;
+}
+
+.sidebar button.active{
+  background:linear-gradient(90deg,#00c9ff,#92fe9d);
+  color:black;
+  font-weight:600;
+}
+
+/* MAIN */
+.main{
+  flex:1;
+  padding:30px;
+}
+
+/* HEADER */
+.header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:30px;
+}
+
+.header h1{
+  font-size:30px;
+  font-weight:700;
+}
+
+.search{
+  padding:12px 15px;
+  border-radius:14px;
+  border:none;
+  width:260px;
+  outline:none;
+  background:rgba(255,255,255,0.05);
+  color:white;
+  transition:0.3s;
+}
+
+.search:focus{
+  box-shadow:0 0 10px rgba(0,201,255,0.4);
+}
+
+/* STATS */
+.stats{
+  display:flex;
+  gap:20px;
+  margin-bottom:30px;
+}
+
+.card{
+  flex:1;
+  padding:20px;
+  border-radius:20px;
+  background:linear-gradient(145deg,#0f1624,#0a0f19);
+  box-shadow:5px 5px 15px #05070c, -5px -5px 15px #111827;
+  text-align:center;
+  transition:0.3s;
+}
+
+.card:hover{
+  transform:translateY(-4px);
+  box-shadow:
+    0 10px 25px rgba(0,0,0,0.5),
+    0 0 15px rgba(0,201,255,0.2);
+}
+
+/* INPUT */
+.input-box{
+  display:flex;
+  gap:12px;
+  margin-bottom:30px;
+}
+
+.input-box input, select{
+  padding:14px;
+  border-radius:14px;
+  border:none;
+  outline:none;
+  background:rgba(255,255,255,0.05);
+  color:white;
+  transition:0.2s;
+}
+
+.input-box input:focus{
+  box-shadow:0 0 8px rgba(0,201,255,0.5);
+}
+
+.add-btn{
+  background:linear-gradient(90deg,#00c9ff,#92fe9d);
+  border:none;
+  padding:14px 25px;
+  border-radius:14px;
+  cursor:pointer;
+  font-weight:600;
+  transition:0.3s;
+}
+
+.add-btn:hover{
+  transform:translateY(-2px) scale(1.05);
+  box-shadow:0 10px 25px rgba(0,201,255,0.4);
+}
+
+/* TASK */
+.task{
+  background:linear-gradient(145deg,#0f1624,#0a0f19);
+  padding:18px;
+  border-radius:18px;
+  margin-bottom:15px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  transition:all 0.25s ease;
+  border:1px solid rgba(255,255,255,0.05);
+}
+
+.task:hover{
+  transform:translateY(-5px) scale(1.01);
+  box-shadow:0 15px 30px rgba(0,0,0,0.6);
+}
+
+.completed{
+  text-decoration:line-through;
+  opacity:0.4;
+}
+
+/* ACTION BUTTONS */
+.actions button{
+  margin-left:8px;
+  border:none;
+  padding:7px 12px;
+  border-radius:10px;
+  cursor:pointer;
+  background:rgba(255,255,255,0.08);
+  color:white;
+  transition:0.2s;
+}
+
+.actions button:hover{
+  background:linear-gradient(90deg,#00c9ff,#92fe9d);
+  color:black;
+  transform:scale(1.1);
+}
+
+/* PRIORITY */
+.high{ border-left:4px solid #ff4d4d; }
+.medium{ border-left:4px solid #ffa500; }
+.low{ border-left:4px solid #00ffae; }
+/* THEME GLOW VARIABLES */
+:root{
+  --glow1:#00c9ff;
+  --glow2:#92fe9d;
+}
+select{
+  padding:12px 40px 12px 15px;
+  border-radius:14px;
+  border:1px solid rgba(0,0,0,0.08);
+  background:white;
+  color:#111;
+  font-weight:500;
+  cursor:pointer;
+
+  appearance:none;
+  -webkit-appearance:none;
+  -moz-appearance:none;
+
+  background-image:url("data:image/svg+xml;utf8,<svg fill='%23666' height='20' viewBox='0 0 20 20' width='20' xmlns='http://www.w3.org/2000/svg'><path d='M5 7l5 5 5-5z'/></svg>");
+  background-repeat:no-repeat;
+  background-position:right 12px center;
+  background-size:16px;
+
+  transition:0.3s;
+}
+
+select:hover{
+  border-color:#4facfe;
+}
+
+select:focus{
+  outline:none;
+  box-shadow:0 0 8px rgba(79,172,254,0.4);
+}
+option{
+  padding:10px;
+  background:white;
+  color:#111;
+}
+/* CARDS (STATS) */
+.card{
+  flex:1;
+  padding:20px;
+  border-radius:20px;
+  background:linear-gradient(145deg,#0f1624,#0a0f19);
+  
+  box-shadow:
+    0 0 10px rgba(0,201,255,0.2),
+    0 0 20px rgba(146,254,157,0.15),
+    inset 0 0 10px rgba(255,255,255,0.03);
+
+  transition:0.3s;
+}
+
+.card:hover{
+  transform:translateY(-6px) scale(1.02);
+
+  box-shadow:
+    0 0 20px rgba(0,201,255,0.6),
+    0 0 40px rgba(146,254,157,0.4),
+    0 0 60px rgba(0,201,255,0.2);
+}
+select {
+  padding:12px 40px 12px 15px;
+  border-radius:14px;
+  border:1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.05); /* dark translucent like inputs */
+  color: white; /* text color */
+  font-weight:500;
+  cursor:pointer;
+
+  appearance:none;
+  -webkit-appearance:none;
+  -moz-appearance:none;
+
+  background-image: url("data:image/svg+xml;utf8,<svg fill='%23666' height='20' viewBox='0 0 20 20' width='20' xmlns='http://www.w3.org/2000/svg'><path d='M5 7l5 5 5-5z'/></svg>");
+  background-repeat:no-repeat;
+  background-position:right 12px center;
+  background-size:16px;
+
+  transition:0.3s;
+}
+
+option {
+  background: #0f1624; /* match task cards */
+  color: white;
+}
+option[value="High"] { color: #ff4d4d; }
+option[value="Medium"] { color: #ffa500; }
+option[value="Low"] { color: #00ffae; }
+
+/* TASK CARDS */
+.task{
+  background:linear-gradient(145deg,#0f1624,#0a0f19);
+  padding:18px;
+  border-radius:18px;
+  margin-bottom:15px;
+
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  border:1px solid rgba(255,255,255,0.05);
+
+  box-shadow:
+    0 0 8px rgba(0,201,255,0.15),
+    0 0 15px rgba(146,254,157,0.1);
+
+  transition:0.25s;
+}
+
+.task:hover{
+  transform:translateY(-5px) scale(1.01);
+
+  box-shadow:
+    0 0 20px rgba(0,201,255,0.5),
+    0 0 40px rgba(146,254,157,0.3);
+}
+/* SIDEBAR ACTIVE GLOW */
+.sidebar button.active{
+  background:linear-gradient(90deg,#00c9ff,#92fe9d);
+  color:black;
+
+  box-shadow:
+    0 0 15px rgba(0,201,255,0.6),
+    0 0 25px rgba(146,254,157,0.4);
+}
+
+/* ADD BUTTON GLOW */
+.add-btn:hover{
+  box-shadow:
+    0 0 20px rgba(0,201,255,0.7),
+    0 0 40px rgba(146,254,157,0.5);
+}
+.completed{
+  text-decoration:line-through;
+  opacity:0.4;
+}
+.high{ border-left:4px solid #ff4d4d; }
+.medium{ border-left:4px solid #ffa500; }
+.low{ border-left:4px solid #00ffae; }
+
+
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <h2>🚀 Tasks</h2>
+  <button onclick="setFilter('all')">📋 All</button>
+  <button onclick="setFilter('completed')">✅ Completed</button>
+  <button onclick="setFilter('pending')">⏳ Pending</button>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- HEADER -->
+  <div class="header">
+    <h1>Dashboard</h1>
+    <input class="search" placeholder="Search..." onkeyup="loadTasks()">
+  </div>
+<div class="bg-animation">
+  <span></span>
+  <span></span>
+  <span></span>
+</div>
+  <!-- STATS -->
+  <div class="stats">
+    <div class="card" id="total">Total: 0</div>
+    <div class="card" id="done">Done: 0</div>
+    <div class="card" id="pending">Pending: 0</div>
+  </div>
+
+  <!-- INPUT -->
+  <div class="input-box">
+    <input id="taskInput" placeholder="New task...">
+   <select id="priority">
+  <option value="High">🔥 High Priority</option>
+  <option value="Medium">⚡ Medium Priority</option>
+  <option value="Low">🌿 Low Priority</option>
+    </select>
+    <button class="add-btn" onclick="addTask()">Add</button>
+  </div>
+
+  <!-- LIST -->
+  <div id="list"></div>
+
+</div>
+
+<script>
+const API = "http://localhost:5000/tasks";
+let filter = "all";
+
+async function loadTasks(){
+  let res = await fetch(API);
+  let tasks = await res.json();
+
+  let search = document.querySelector(".search").value.toLowerCase();
+
+  tasks = tasks.filter(t => t.text.toLowerCase().includes(search));
+
+  document.getElementById("total").innerText = "Total: " + tasks.length;
+  document.getElementById("done").innerText = "Done: " + tasks.filter(t=>t.completed).length;
+  document.getElementById("pending").innerText = "Pending: " + tasks.filter(t=>!t.completed).length;
+
+  if(filter==="completed") tasks = tasks.filter(t=>t.completed);
+  if(filter==="pending") tasks = tasks.filter(t=>!t.completed);
+
+  list.innerHTML="";
+
+  tasks.forEach(t=>{
+    list.innerHTML += `
+      <div class="task ${t.priority.toLowerCase()}">
+        <div>${t.text}</div>
+
+<div class="actions">
+  <button onclick="toggle(${t.id}, ${t.completed})">
+    ${t.completed ? "✅ Done" : "✔️ Mark Done"}
+  </button>
+  <button onclick="edit(${t.id}, '${t.text}')">✏️</button>
+  <button onclick="del(${t.id})">❌</button>
+</div>
+      </div>
+    `;
+  });
+}
+if(tasks.length === 0){
+  list.innerHTML = "<p style='opacity:0.5'>No tasks found 🚀</p>";
+}
+async function addTask(){
+  await fetch(API,{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body: JSON.stringify({
+      text: taskInput.value,
+      priority: priority.value
+    })
+  });
+
+  taskInput.value="";
+  loadTasks();
+}
+
+async function del(id){
+  await fetch(API+"/"+id,{method:"DELETE"});
+  loadTasks();
+}
+
+async function toggle(id,completed){
+  await fetch(API+"/"+id,{
+    method:"PUT",
+    headers:{"Content-Type":"application/json"},
+    body: JSON.stringify({completed:!completed})
+  });
+  loadTasks();
+}
+
+async function edit(id,old){
+  let t = prompt("Edit:",old);
+  if(!t) return;
+
+  await fetch(API+"/"+id,{
+    method:"PUT",
+    headers:{"Content-Type":"application/json"},
+    body: JSON.stringify({text:t})
+  });
+  loadTasks();
+}
+
+function setFilter(f){
+  filter=f;
+
+  document.querySelectorAll(".sidebar button").forEach(btn=>{
+    btn.classList.remove("active");
+  });
+
+  event.target.classList.add("active");
+
+  loadTasks();
+}
+
+loadTasks();
+
+</script>
+
+</body>
+</html>
